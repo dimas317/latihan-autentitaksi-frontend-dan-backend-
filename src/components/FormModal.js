@@ -9,6 +9,13 @@ function FormModal({ show, handleClose, form, setForm, handleSave, editId }) {
       </Modal.Header>
 
       <Modal.Body>
+        {/* ✅ Tambahkan tulisan khusus untuk mode tambah produk */}
+        {!editId && (
+          <div className="mb-3 text-center">
+            <h5 className="fw-semibold text-primary">Penambahan Produk</h5>
+          </div>
+        )}
+
         <Form>
           <Form.Group className="mb-3">
             <Form.Label>Judul</Form.Label>
@@ -24,7 +31,9 @@ function FormModal({ show, handleClose, form, setForm, handleSave, editId }) {
             <Form.Control
               type="file"
               accept="image/*"
-              onChange={(e) => setForm({ ...form, image: e.target.files[0] })}
+              onChange={(e) =>
+                setForm({ ...form, image: e.target.files[0] })
+              }
             />
           </Form.Group>
 
@@ -41,31 +50,31 @@ function FormModal({ show, handleClose, form, setForm, handleSave, editId }) {
             />
           </Form.Group>
 
-           <Form.Group className="mb-3">
-                <Form.Label>Harga</Form.Label>
-                <Form.Control
-                type="number"
-                 min="0" // ✅ Cegah angka negatif
-                placeholder="Masukkan harga produk"
-                value={form.price}
-                onChange={(e) =>
-                    setForm({ ...form, price: e.target.value })
-                }
-                />
-            </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>Harga</Form.Label>
+            <Form.Control
+              type="number"
+              min="0"
+              placeholder="Masukkan harga produk"
+              value={form.price}
+              onChange={(e) =>
+                setForm({ ...form, price: e.target.value })
+              }
+            />
+          </Form.Group>
 
-            <Form.Group className="mb-3">
-                <Form.Label>Stok</Form.Label>
-                <Form.Control
-                type="number"
-                min="0" // ✅ Cegah angka negatif
-                placeholder="Masukkan jumlah stok"
-                value={form.stock}
-                onChange={(e) =>
-                    setForm({ ...form, stock: e.target.value })
-                }
-                />
-            </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>Stok</Form.Label>
+            <Form.Control
+              type="number"
+              min="0"
+              placeholder="Masukkan jumlah stok"
+              value={form.stock}
+              onChange={(e) =>
+                setForm({ ...form, stock: e.target.value })
+              }
+            />
+          </Form.Group>
         </Form>
       </Modal.Body>
 

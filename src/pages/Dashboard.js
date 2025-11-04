@@ -186,12 +186,23 @@ function Dashboard() {
 
         <FormModal
           show={show}
-          handleClose={() => setShow(false)}
+          handleClose={() => {
+            setShow(false);
+            setEditId(null); // ✅ reset mode edit
+            setForm({
+              title: "",
+              description: "",
+              price: "",
+              stock: "",
+              image: null,
+            }); // ✅ reset form kosong
+          }}
           form={form}
           setForm={setForm}
           handleSave={handleSave}
           editId={editId}
         />
+
       </Container>
     </>
   );
